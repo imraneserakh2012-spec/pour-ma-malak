@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wach ttbghini? ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffeef2;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background Hearts Animation */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            font-size: 24px;
+            color: rgba(255, 105, 180, 0.4);
+            animation: fall linear infinite;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 141, 168, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #ffccd5;
+            transition: all 0.5s ease;
+        }
+
+        .illustration {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            min-height: 60px;
+            position: relative;
+        }
+
+        /* AH Button Style */
+        .btn-ah {
+            background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+            animation: pulse 1.5s infinite;
+            transition: transform 0.2s;
+            z-index: 11;
+        }
+
+        .btn-ah:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 107, 139, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
+        }
+
+        /* LA Button Style */
+        .btn-la {
+            background: #e9ecef;
+            color: #495057;
+            border: 1px solid #ced4da;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            position: absolute;
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            z-index: 15;
+            user-select: none;
+        }
+
+        /* Micro Popups */
+        .micro-popup {
+            position: fixed;
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            animation: popFade 1s forwards;
+        }
+
+        @keyframes popFade {
+            0% { transform: scale(0.5); opacity: 0; }
+            15% { transform: scale(1.1); opacity: 1; }
+            30% { transform: scale(1); opacity: 1; }
+            100% { transform: translateY(-30px); opacity: 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 5;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(720deg); }
+        }
+
+        /* Utility class to center LA button initially */
+        .la-initial-pos {
+            position: relative !important;
+            left: auto !important;
+            top: auto !important;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.4rem; }
+            .btn-ah, .btn-la { padding: 10px 28px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <!-- SVG Teddy Bear Illustration -->
+        <div class="illustration" id="illustration-box">
+            <svg viewBox="0 0 200 200" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+                <circle cx="100" cy="115" r="45" fill="#d7ccc8"/>
+                <circle cx="65" cy="70" r="18" fill="#d7ccc8"/>
+                <circle cx="65" cy="70" r="9" fill="#bcaaa4"/>
+                <circle cx="135" cy="70" r="18" fill="#d7ccc8"/>
+                <circle cx="135" cy="70" r="9" fill="#bcaaa4"/>
+                <circle cx="75" cy="80" r="22" fill="#d7ccc8"/>
+                <circle cx="125" cy="80" r="22" fill="#d7ccc8"/>
+                <circle cx="100" cy="95" r="40" fill="#d7ccc8"/>
+                <circle cx="85" cy="90" r="5" fill="#3e2723"/>
+                <circle cx="115" cy="90" r="5" fill="#3e2723"/>
+                <ellipse cx="100" cy="102" rx="12" ry="8" fill="#f5f5f5"/>
+                <polygon points="94,99 106,99 100,104" fill="#3e2723"/>
+                <path d="M 94 106 A 4 4 0 0 0 100 106 A 4 4 0 0 0 106 106" stroke="#3e2723" stroke-width="2" fill="none"/>
+                <ellipse cx="73" cy="96" rx="6" ry="4" fill="#ff80ab" opacity="0.6"/>
+                <ellipse cx="127" cy="96" rx="6" ry="4" fill="#ff80ab" opacity="0.6"/>
+                <path d="M 100 115 C 80 115 85 135 100 135 C 115 135 120 115 100 115 Z" fill="#ff4081"/>
+            </svg>
+        </div>
+
+        <h1 id="main-text">Wach ttbghini a malak diyaliii 😊 ❤️ ?????</h1>
+
+        <div class="btn-group" id="btn-group">
+            <button class="btn-ah" id="btn-ah">AH</button>
+            <button class="btn-la la-initial-pos" id="btn-la">LA</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Background Falling Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = ['❤️', '💖', '💕', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. Dodging "LA" Button Logic
+        const laBtn = document.getElementById('btn-la');
+        const card = document.getElementById('main-card');
+        const phrases = ["zema?!", "mn nyetk?!", "Choufi wkaaan?", "Takdi?", "Rah anskhaaff!!"];
+        let phraseIdx = 0;
+
+        function moveButton(e) {
+            // Remove the relative layout constraints once interaction starts
+            if(laBtn.classList.contains('la-initial-pos')) {
+                laBtn.classList.remove('la-initial-pos');
+            }
+
+            // Calculate safe bounding areas inside the full window viewport
+            const padding = 20;
+            const maxX = window.innerWidth - laBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - laBtn.offsetHeight - padding;
+
+            let newX = Math.random() * maxX;
+            let newY = Math.random() * maxY;
+
+            // Make sure it doesn't move completely out of view under the finger/pointer
+            laBtn.style.left = ${newX}px;
+            laBtn.style.top = ${newY}px;
+
+            // Trigger random micro-popup warning text
+            createPopup(e.clientX || (e.touches ? e.touches[0].clientX : window.innerWidth/2), 
+                        e.clientY || (e.touches ? e.touches[0].clientY : window.innerHeight/2));
+        }
+
+        function createPopup(x, y) {
+            const popup = document.createElement('div');
+            popup.classList.add('micro-popup');
+            popup.innerText = phrases[phraseIdx];
+            popup.style.left = ${x - 40}px;
+            popup.style.top = ${y - 20}px;
+            document.body.appendChild(popup);
+
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+
+            setTimeout(() => { popup.remove(); }, 1000);
+        }
+
+        // Event listeners for escaping actions (both desktop hover and mobile touch)
+        laBtn.addEventListener('mouseenter', moveButton);
+        laBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Prevents simulated mouse click on mobile
+            moveButton(e);
+        });
+        laBtn.addEventListener('click', moveButton);
+
+        // 3. Celebratory "AH" Screen Logic
+        const ahBtn = document.getElementById('btn-ah');
+        
+        function startConfetti() {
+            const colors = ['#ff6b8b', '#ff8e53', '#f8bbd0', '#ff4081', '#fff'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = -Math.random() * 20 + 'px';
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
+            }
+        }
+
+        ahBtn.addEventListener('click', () => {
+            // Remove the rogue LA button permanently
+            laBtn.remove();
+            
+            // Trigger beautiful full-screen confetti
+            startConfetti();
+
+            // Transform Content to Bears Hugging + Success Text
+            card.innerHTML = `
+                <div class="illustration">
+                    <!-- Brown Bear and Panda Hugging SVG -->
+                    <svg viewBox="0 0 200 200" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+                        <!-- Brown Bear (Left) -->
+                        <circle cx="75" cy="115" r="38" fill="#8d6e63"/>
+                        <circle cx="50" cy="80" r="14" fill="#8d6e63"/>
+                        <circle cx="50" cy="80" r="7" fill="#5d4037"/>
+                        <circle cx="75" cy="95" r="32" fill="#8d6e63"/>
+                        <circle cx="65" cy="90" r="4" fill="#3e2723"/>
+                        <ellipse cx="73" cy="98" rx="8" ry="5" fill="#f5f5f5"/>
+                        <polygon points="70,96 76,96 73,100" fill="#3e2723"/>
+                        <!-- Panda Bear (Right) -->
+                        <circle cx="125" cy="115" r="38" fill="#ffffff" stroke="#212121" stroke-width="2"/>
+                        <circle cx="150" cy="80" r="14" fill="#212121"/>
+                        <circle cx="115" cy="95" r="32" fill="#ffffff" stroke="#212121" stroke-width="2"/>
+                        <!-- Panda Black Eye Patches -->
+                        <ellipse cx="125" cy="92" rx="7" ry="9" fill="#212121" transform="rotate(-10 125 125)"/>
+                        <ellipse cx="108" cy="94" rx="7" ry="9" fill="#212121" transform="rotate(10 108 125)"/>
+                        <circle cx="123" cy="91" r="2.5" fill="#ffffff"/>
+                        <circle cx="109" cy="93" r="2.5" fill="#ffffff"/>
+                        <ellipse cx="115" cy="101" rx="6" ry="4" fill="#212121"/>
+                        <!-- Hugging Arms Unified -->
+                        <path d="M 85 115 C 95 110 105 110 115 115" stroke="#5d4037" stroke-width="10" stroke-linecap="round" fill="none"/>
+                        <path d="M 115 122 C 105 125 95 125 85 122" stroke="#212121" stroke-width="10" stroke-linecap="round" fill="none"/>
+                        <!-- Little Floating Heart above them -->
+                        <path d="M 100 65 C 95 55 85 55 85 65 C 85 75 100 85 100 85 C 100 85 115 75 115 65 C 115 55 105 55 100 65 Z" fill="#ff4081"/>
+                    </svg>
+                </div>
+                <h1 style="font-size: 1.45rem; color: #d63384; margin: 0;">
+                    AAAA! kent 3aref kathamqi elia a bneytii sghiwraa 💕❤️ Lah ykhalik lia da2imann ✨
+                </h1>
+            `;
+        });
+    </script>
+</body>
+</html>
